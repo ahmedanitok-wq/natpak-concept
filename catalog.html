@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Watch packaging | Natpak</title>
+<meta name="description" content="Paper, wooden and wrapped watch boxes by Natpak, with material and size for each item.">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<p class="concept-note">Redesign concept for Nationalpak Ltd. This is not the live Natpak site.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.png" alt="Natpak home" width="294" height="75"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="catalog.html" aria-current="page">Products</a>
+      <a href="index.html#sustainability">Sustainability</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn" href="index.html#quote">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap top">
+    <h1 class="title">Watch packaging</h1>
+    <p class="lead">Paper, wooden and wrapped boxes for watches, each listed with its material and size.</p>
+  </div>
+  <div class="wrap shop">
+    <form class="filters" id="filters" role="search" aria-label="Filter products">
+      <div class="find">
+        <div class="field"><label for="q">Code or material</label><input type="search" id="q" autocomplete="off" spellcheck="false"></div>
+        <button class="open" type="button" aria-expanded="false" aria-controls="panel">Filters</button>
+      </div>
+      <div class="panel" id="panel">
+        <fieldset data-key="type"><legend>Type</legend></fieldset>
+        <fieldset data-key="material"><legend>Material</legend></fieldset>
+      </div>
+    </form>
+    <section aria-label="Products">
+      <div class="status"><p class="num" id="count" role="status"></p><button class="link" id="clear" type="button" hidden>Clear filters</button></div>
+      <ul class="cards" id="grid"></ul>
+      <div class="none" id="none" hidden><h2>No product matches</h2><p>Check the code, or clear the filters to see everything again.</p><button class="link" type="button" id="clear2">Clear filters</button></div>
+      <p class="idea">The live site would filter all of the roughly 2,000 products the same way.</p>
+    </section>
+  </div>
+  <section class="soft">
+    <div class="wrap ask">
+      <div><h2>Need a size that is not listed?</h2><p class="lead">Our designers and engineers make custom packaging with brands.</p></div>
+      <a class="more" href="index.html#quote">Tell us what you need</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Nationalpak Ltd.</h2>
+        <address>9/F., Block A, Goodview Ind. Bldg., 11 Kin Fat Street, Tuen Mun, N.T., Hong Kong</address>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="catalog.html">Watch packaging</a></li>
+          <li><a href="catalog.html">Jewelry packaging</a></li>
+          <li><a href="catalog.html">Eyewear packaging</a></li>
+          <li><a href="catalog.html">Other packaging</a></li>
+        </ul>
+      </div>
+      <div class="direct">
+        <h2>Contact</h2>
+        <a class="num" href="tel:+85224624448">(852) 2462 4448</a>
+        <a href="mailto:enquiry@natpak.com">enquiry@natpak.com</a>
+      </div>
+    </div>
+    <p class="concept">Redesign concept for Nationalpak Ltd. Not the live site. Photos and text © Nationalpak Limited.</p>
+  </div>
+</footer>
+</body>
+</html>

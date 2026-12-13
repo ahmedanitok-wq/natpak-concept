@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Product | Natpak</title>
+<meta name="description" content="Material, size and container quantity for one Natpak watch box.">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<p class="concept-note">Redesign concept for Nationalpak Ltd. This is not the live Natpak site.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.png" alt="Natpak home" width="294" height="75"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="catalog.html" aria-current="page">Products</a>
+      <a href="index.html#sustainability">Sustainability</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn" href="index.html#quote">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="demo" aria-label="Editing demo">
+    <div class="wrap">
+      <div class="bar"><p>Editing demo for the Natpak team</p><button class="link" id="demo" type="button" aria-expanded="false" aria-controls="edit">Show how your team would edit this page</button></div>
+      <form class="edit" id="edit" hidden>
+        <div class="field wide"><label for="e-name">Name</label><input type="text" id="e-name" autocomplete="off" maxlength="80"></div>
+        <div class="field"><label for="e-material">Material</label><input type="text" id="e-material" autocomplete="off" maxlength="60"></div>
+        <div class="field"><label for="e-size">Size in mm</label><input type="text" id="e-size" autocomplete="off" maxlength="40"></div>
+        <div class="field wide"><label for="e-photo">Replace photo</label><input type="file" id="e-photo" accept="image/*"></div>
+        <p id="e-note" role="status">Demo of the editing experience. On the real site this is a locked WordPress form: no layout to break.</p>
+      </form>
+    </div>
+  </section>
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumb"><li><a href="catalog.html">Watch packaging</a></li><li id="p-type"></li></ol></nav>
+    <article class="item">
+      <div class="heading"><h1 id="p-name" tabindex="-1"></h1><p class="code num" id="p-code"></p></div>
+      <div class="pic"><img class="shot" id="p-photo" alt="" width="472" height="472"></div>
+      <div class="facts2">
+        <table class="spec num"><caption class="sr">Specification</caption><tbody>
+          <tr><th scope="row">Material</th><td id="p-material"></td></tr>
+          <tr><th scope="row">Size</th><td id="p-mm"></td></tr>
+          <tr><th scope="row">Size in inches</th><td id="p-inch"></td></tr>
+          <tr><th scope="row">Per 20-foot container</th><td id="p-ship"></td></tr>
+        </tbody></table>
+        <a class="btn" id="p-quote" href="index.html#quote">Request a quote for this item</a>
+        <div class="custom"><h2>Custom options</h2><p class="muted">Our designers and engineers work with brands on custom packaging. Life Cycle Assessment is available too, even while a product is still in development.</p></div>
+      </div>
+    </article>
+    <section class="kin"><h2>More in this type</h2><ul class="cards" id="kin"></ul></section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Nationalpak Ltd.</h2>
+        <address>9/F., Block A, Goodview Ind. Bldg., 11 Kin Fat Street, Tuen Mun, N.T., Hong Kong</address>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="catalog.html">Watch packaging</a></li>
+          <li><a href="catalog.html">Jewelry packaging</a></li>
+          <li><a href="catalog.html">Eyewear packaging</a></li>
+          <li><a href="catalog.html">Other packaging</a></li>
+        </ul>
+      </div>
+      <div class="direct">
+        <h2>Contact</h2>
+        <a class="num" href="tel:+85224624448">(852) 2462 4448</a>
+        <a href="mailto:enquiry@natpak.com">enquiry@natpak.com</a>
+      </div>
+    </div>
+    <p class="concept">Redesign concept for Nationalpak Ltd. Not the live site. Photos and text © Nationalpak Limited.</p>
+  </div>
+</footer>
+</body>
+</html>

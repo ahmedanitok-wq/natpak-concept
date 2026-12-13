@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Natpak watch packaging catalog, sample pages</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap">
+<style>
+/* Every length is a multiple of --mm and every type size a multiple of --pt.
+   Print uses real millimetres and points; the screen rescales the same sheet. */
+:root {
+  --mm: 1mm; --pt: 1pt;
+  --ink: #111111; --muted: #5E5E58; --line: #E3E0D8; --accent: #0B8A43; --cover: #F7A4AE; --ground: #E5E5E4;
+}
+@page { size: A4 landscape; margin: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body, h1, h2, h3, h4, p, ul, table, address { margin: 0; padding: 0; }
+body { font: 400 calc(var(--pt) * 8.5)/1.45 Switzer, Arial, sans-serif; color: var(--ink); background: #fff; }
+h1, h2, h3 { font-family: "Clash Display", Arial, sans-serif; font-weight: 600; line-height: 1; word-spacing: .1em; text-wrap: balance; }
+h4, th { font-weight: 500; }
+ul { list-style: none; }
+address { font-style: normal; }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: baseline; padding: 0; }
+.code, .num, .group li p, .folio, address { font-variant-numeric: tabular-nums lining-nums; }
+
+.sheet {
+  position: relative; overflow: hidden; background: #fff;
+  width: calc(var(--mm) * 297); height: calc(var(--mm) * 210);
+  break-after: page; break-inside: avoid;
+}
+.sheet:last-of-type { break-after: auto; }
+.running, .folio { position: absolute; left: calc(var(--mm) * 15); right: calc(var(--mm) * 15); color: var(--muted); font-size: calc(var(--pt) * 8); }
+.running { top: calc(var(--mm) * 12); }
+.folio { bottom: calc(var(--mm) * 10); display: flex; justify-content: space-between; }
+.folio b { font-weight: 500; color: var(--ink); }
+
+/* 1 Cover */
+.cover { background: var(--cover); isolation: isolate; }
+.cover .photo { position: absolute; z-index: -1; max-width: none; width: calc(var(--mm) * 350); height: auto; left: calc(var(--mm) * 14); top: calc(var(--mm) * 29); }
+.cover h1 { position: absolute; left: calc(var(--mm) * 13.5); top: calc(var(--mm) * 14); font-size: calc(var(--pt) * 90.5); letter-spacing: -.025em; white-space: nowrap; }
+.cover .line { position: absolute; left: calc(var(--mm) * 15); top: calc(var(--mm) * 59); font-size: calc(var(--pt) * 14); line-height: 1.4; }
+.cover .logo { position: absolute; left: calc(var(--mm) * 13.2); bottom: calc(var(--mm) * 14); width: calc(var(--mm) * 42); height: auto; }
+
+/* 2 Section opener */
+.opener .panel { position: absolute; inset: 0 auto 0 0; width: calc(var(--mm) * 125); background: #efefef; }
+/* The clip hides the edge of the second box; the photo ground is the same flat grey as the panel. */
+.opener .photo { width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; clip-path: inset(0 0 0 11%); }
+.opener .text { position: absolute; left: calc(var(--mm) * 140); right: calc(var(--mm) * 15); top: calc(var(--mm) * 24); bottom: calc(var(--mm) * 24); display: flex; flex-direction: column; }
+.opener h2 { font-size: calc(var(--pt) * 42); letter-spacing: -.02em; }
+.opener .intro { margin-top: calc(var(--mm) * 10); max-width: calc(var(--mm) * 122); font-size: calc(var(--pt) * 11.5); line-height: 1.5; text-wrap: pretty; }
+.opener table { margin-top: calc(var(--mm) * 15); font-size: calc(var(--pt) * 10); }
+.opener thead th { font-size: calc(var(--pt) * 8); font-weight: 400; color: var(--muted); padding-bottom: calc(var(--mm) * 2); }
+.opener tbody tr { border-top: calc(var(--mm) * .25) solid var(--line); }
+.opener tbody tr:first-child { border-top-color: var(--ink); }
+.opener tbody :is(th, td) { padding: calc(var(--mm) * 3) calc(var(--mm) * 4) calc(var(--mm) * 3) 0; }
+.opener :is(th, td):nth-child(n+3) { text-align: right; padding-right: 0; width: calc(var(--mm) * 20); }
+.opener .certs { margin-top: auto; color: var(--muted); max-width: calc(var(--mm) * 122); }
+.opener .folio { left: calc(var(--mm) * 140); }
+
+/* 3 Product grid: six columns, two per box type */
+.groups { position: absolute; inset: calc(var(--mm) * 24) calc(var(--mm) * 15) auto; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: calc(var(--mm) * 8); }
+.group { display: flex; flex-direction: column; border-top: calc(var(--mm) * .35) solid var(--ink); padding-top: calc(var(--mm) * 3.5); }
+.group h3 { font-size: calc(var(--pt) * 15); }
+.group ul { margin-top: calc(var(--mm) * 6); display: grid; flex: 1; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: calc(var(--mm) * 10) calc(var(--mm) * 4); }
+.group img { width: 100%; height: auto; margin-bottom: calc(var(--mm) * 3); }
+.group h4 { font-size: calc(var(--pt) * 8); }
+.group li p { color: var(--muted); font-size: calc(var(--pt) * 8); }
+.group li span, td.num span { white-space: nowrap; }
+.group li .code { color: var(--ink); margin-bottom: calc(var(--mm) * 1); }
+
+/* 4 Specifications */
+.specs .body { position: absolute; inset: calc(var(--mm) * 24) calc(var(--mm) * 15) auto; }
+.specs h2 { font-size: calc(var(--pt) * 24); }
+.specs table { margin-top: calc(var(--mm) * 7); }
+.specs thead th { font-weight: 400; font-size: calc(var(--pt) * 8); color: var(--muted); padding-bottom: calc(var(--mm) * 2); }
+.specs tbody { border-top: calc(var(--mm) * .35) solid var(--ink); }
+.specs tbody tr + tr td { border-top: calc(var(--mm) * .2) solid var(--line); }
+.specs tbody :is(th, td) { padding: calc(var(--mm) * 1.5) 0; }
+.specs tr > .pcs, .specs thead th:last-child { text-align: right; }
+/* Same column starts as the table above: item code at 21%, inches at 70% */
+.order { margin-top: calc(var(--mm) * 10); display: grid; grid-template-columns: 21% 49% 30%; }
+.order p { max-width: calc(var(--mm) * 92); text-wrap: pretty; }
+.order h3 { font-size: calc(var(--pt) * 15); }
+.specs .closing { position: absolute; left: calc(var(--mm) * 15); right: calc(var(--mm) * 15); bottom: calc(var(--mm) * 18); display: grid; grid-template-columns: 70% 30%; color: var(--muted); font-size: calc(var(--pt) * 8); }
+.closing p:first-child { max-width: calc(var(--mm) * 148); }
+
+.tools { display: none; }
+
+@media screen {
+  :root { --mm: calc(min(100vw - 64px, 1188px) / 297); --pt: calc(var(--mm) * .3528); }
+  body { background: var(--ground); padding: 0 0 32px; }
+  .tools { display: flex; justify-content: flex-end; width: calc(var(--mm) * 297); margin: 0 auto; }
+  .tools button { font: 500 16px/24px Switzer, Arial, sans-serif; color: var(--ink); background: none; border: 0; padding: 12px 0; min-height: 48px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+  .tools button:hover { text-decoration-thickness: 2px; }
+  .sheet { margin: 0 auto 24px; }
+}
+
+/* Below 900px a scaled A4 sheet is too small to read, so the pages reflow. */
+@media screen and (max-width: 900px) {
+  :root { --mm: 1.6px; --pt: 1.65px; }
+  body { padding: 0 12px 12px; }
+  .tools, .sheet { width: auto; }
+  .sheet { height: auto; margin-bottom: 12px; padding: 32px 20px 24px; }
+  .running, .folio, .cover :is(h1, .line, .logo), .opener :is(.panel, .text), .groups, .specs :is(.body, .closing) { position: static; }
+  .running { margin-bottom: 24px; }
+  .folio { margin-top: 32px; }
+
+  .cover { display: flex; flex-direction: column; align-items: flex-start; }
+  .cover h1 { font-size: clamp(48px, 15vw, 104px); line-height: .95; white-space: normal; }
+  .cover .line { font-size: 18px; margin-top: 16px; }
+  .cover .photo { position: static; align-self: center; width: min(165%, 1000px); margin: -4% 0 -12%; }
+  .cover .logo { width: 128px; margin-left: -5px; }
+
+  .opener { padding-top: 0; }
+  .opener .panel { width: auto; margin: 0 -20px 32px; }
+  .opener .photo { height: auto; clip-path: none; }
+  .opener h2 { font-size: clamp(36px, 10vw, 64px); }
+  .opener .intro, .opener .certs { max-width: 34em; }
+  .opener .intro { font-size: 17px; }
+  .opener table { font-size: 15px; }
+  .opener :is(th, td):nth-child(n+3) { width: auto; padding-left: 12px; }
+  .opener .certs { margin-top: 32px; }
+  .opener tbody a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+
+  .groups { grid-template-columns: 1fr; row-gap: 40px; }
+  .group h3, .order h3 { font-size: 24px; }
+  .group ul { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 28px 20px; }
+  .group li { max-width: 220px; }
+
+  .order h3 { grid-column: 1 / -1; }
+  .specs h2 { font-size: 36px; }
+  .specs col { width: auto !important; }
+  .specs tbody td { white-space: nowrap; }
+  .order { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 40px; font-size: 16px; }
+  .order p, .closing p:first-child { max-width: 34em; }
+  .order a { display: inline-block; padding: 10px 0; }
+  .specs .closing { margin-top: 32px; display: block; }
+  .closing p + p { margin-top: 12px; }
+}
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .specs :is(th, td):not(:last-child) { padding-right: 12px; }
+}
+@media screen and (max-width: 600px) {
+  .opener tbody th { width: 36%; }
+  .specs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .specs table, .specs tbody { display: block; }
+  .specs tbody { padding: 12px 0 24px; }
+  .specs tbody tr { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .specs tbody tr:first-child { border-top: 0; }
+  .specs tbody tr :is(th, td):is(th, td) { padding: 1px 0; border: 0; }
+  .specs tbody tr th:is(th, td):is(th, td) { grid-column: 1 / -1; font-size: 17px; padding-bottom: 12px; }
+  .specs .code { font-weight: 500; }
+  .specs tbody td { white-space: normal; }
+  .specs td:nth-last-child(4), .specs td:nth-last-child(2) { text-align: right; }
+  .specs td:nth-last-child(3)::after { content: " mm"; }
+  .specs td:nth-last-child(2)::after { content: " in"; }
+  .specs tr > .pcs { grid-column: 1 / -1; text-align: left; }
+  .specs .pcs::before { content: "Pieces per 20 ft container: "; color: var(--muted); }
+}
+@media print { .tools { display: none; } }
+</style>
+</head>
+<body>
+<div class="tools"><button type="button" onclick="window.print()">Save as PDF</button></div>
+<main>
+
+  <section class="sheet cover" aria-label="Page 1, cover">
+    <h1>Watch packaging</h1>
+    <p class="line">Product catalog, sample pages<br>2026</p>
+    <img class="photo" src="img/work/3.jpg" width="1920" height="1080" alt="Two red Natpak watch boxes on a pink ground, one closed and one open with a watch inside">
+    <img class="logo" src="img/logo.png" width="294" height="75" alt="Natpak">
+  </section>
+
+  <section class="sheet opener" aria-label="Page 2, section opener">
+    <div class="panel"><img class="photo" src="img/work/2.jpg" width="1920" height="1080" alt="Open rounded watch box in marbled blue, pink and white, with a watch on a white cushion"></div>
+    <div class="text">
+      <h2>Watch packaging</h2>
+      <p class="intro">Established in 1978, Natpak makes packaging and display for brands in watches, jewelry, eyewear, cosmetics, food and beverage, and consumer electronics. Our designers and engineers work closely with each brand, and our quality control team tests at various stages of production. We bring the same experience to sustainable materials and packaging with less impact on the environment.</p>
+      <table>
+        <thead><tr><th scope="col">Box type</th><th scope="col">Materials</th><th scope="col">Products</th><th scope="col">Pages</th></tr></thead>
+        <tbody>
+            <tr><th scope="row"><a href="#cardboard">Cardboard &amp; paper box</a></th><td>Polyurethane, fabric cloth</td><td class="num">4</td><td class="num">3, 4</td></tr>
+            <tr><th scope="row"><a href="#wooden">Wooden box</a></th><td>Polyurethane</td><td class="num">4</td><td class="num">3, 4</td></tr>
+            <tr><th scope="row"><a href="#wrapped">Wrapped box</a></th><td>Beautex</td><td class="num">4</td><td class="num">3, 4</td></tr>
+        </tbody>
+      </table>
+      <p class="certs">Certifications: FSC (licence FSC-C130570), GRS, SA 8000, SEDEX (SMETA), C-TPAT, Disney Factory Audit and Hong Kong Green Organisation certificates.</p>
+    </div>
+    <p class="folio"><span>Natpak product catalog 2026</span><b>2</b></p>
+  </section>
+
+  <section class="sheet grid" aria-label="Page 3, products">
+    <p class="running">Watch packaging</p>
+    <div class="groups">
+      <section class="group" id="cardboard">
+        <h3>Cardboard &amp; paper box</h3>
+        <ul>
+          <li>
+            <img src="img/products/c0w00r337.jpg" width="472" height="472" alt="Square holder cut from layered corrugated cardboard, with a watch cuff in the centre">
+            <h4>Cardboard box, polyurethane</h4>
+            <p class="code">C0W00R337</p>
+            <p>100 × 100 × 50 mm</p>
+            <p><span>3-15/16</span> × <span>3-15/16</span> × <span>1-15/16 in</span></p>
+          </li>
+          <li>
+            <img src="img/products/c0w00r397.jpg" width="472" height="472" alt="Upright corrugated cardboard stand holding a kraft paper watch cuff">
+            <h4>Cardboard box, polyurethane</h4>
+            <p class="code">C0W00R397</p>
+            <p>70 × 80 × 90 mm</p>
+            <p><span>2-3/4</span> × <span>3-1/8</span> × <span>3-9/16 in</span></p>
+          </li>
+          <li>
+            <img src="img/products/c0w00r861.jpg" width="472" height="472" alt="Wedge-shaped box with a pink outer sleeve and black insert">
+            <h4>Cardboard box, fabric cloth</h4>
+            <p class="code">C0W-00R861</p>
+            <p>70 × 90 × 60 mm</p>
+            <p><span>2-3/4</span> × <span>3-9/16</span> × <span>2-3/8 in</span></p>
+          </li>
+          <li>
+            <img src="img/products/c0w00r991.jpg" width="472" height="472" alt="Wedge-shaped kraft box with an orange ribbed insert">
+            <h4>Cardboard box, fabric cloth</h4>
+            <p class="code">C0W-00R991</p>
+            <p>75 × 75 × 90 mm</p>
+            <p><span>2-15/16</span> × <span>2-15/16</span> × <span>3-9/16 in</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="group" id="wooden">
+        <h3>Wooden box</h3>
+        <ul>
+          <li>
+            <img src="img/products/pusp0w000383.jpg" width="472" height="472" alt="Open white box with a wooden lid frame and a single watch cuff">
+            <h4>Wooden box, polyurethane</h4>
+            <p class="code">PUSP0W-000383</p>
+            <p>80 × 100 × 65 mm</p>
+            <p><span>3-1/8</span> × <span>3-15/16</span> × <span>2-9/16 in</span></p>
+            <p>45,600 per 20 ft container</p>
+          </li>
+          <li>
+            <img src="img/products/pusp0w000389.jpg" width="472" height="472" alt="Open white box with a wooden lid frame and a wide watch cuff">
+            <h4>Wooden box, polyurethane</h4>
+            <p class="code">PUSP0W-000389</p>
+            <p>89 × 110 × 69 mm</p>
+            <p><span>3-5/8</span> × <span>4-3/8</span> × <span>2-11/16 in</span></p>
+            <p>37,000 per 20 ft container</p>
+          </li>
+          <li>
+            <img src="img/products/pusp0w000841.jpg" width="472" height="472" alt="Open white box with a wooden lid frame and a C-shaped watch holder">
+            <h4>Wooden box, polyurethane</h4>
+            <p class="code">PUSP0W-000841</p>
+            <p>92 × 92 × 72 mm</p>
+            <p><span>3-5/8</span> × <span>3-5/8</span> × <span>2-13/16 in</span></p>
+            <p>42,000 per 20 ft container</p>
+          </li>
+          <li>
+            <img src="img/products/pusp0w001067.jpg" width="472" height="472" alt="Closed white box with a wooden lid frame">
+            <h4>Wooden box, polyurethane</h4>
+            <p class="code">PUSP0W-001067</p>
+            <p>90 × 111 × 75 mm</p>
+            <p><span>3-5/8</span> × <span>4-3/8</span> × <span>2-15/16 in</span></p>
+            <p>34,000 per 20 ft container</p>
+          </li>
+        </ul>
+      </section>
+      <section class="group" id="wrapped">
+        <h3>Wrapped box</h3>
+        <ul>
+          <li>
+            <img src="img/products/b0w00013202.jpg" width="472" height="472" alt="Open box in pale green patterned wrap with a watch cuff and a card pocket">
+            <h4>Wrapped box, Beautex</h4>
+            <p class="code">B0W-000132</p>
+            <p>121 × 106 × 63 mm</p>
+            <p><span>4-3/4</span> × <span>4-3/16</span> × <span>2-1/2 in</span></p>
+            <p>29,500 per 20 ft container</p>
+          </li>
+          <li>
+            <img src="img/products/b0w000392.jpg" width="472" height="472" alt="Open box with a cream lid, black base and white watch cuff">
+            <h4>Wrapped box, Beautex</h4>
+            <p class="code">B0W-000392</p>
+            <p>94 × 112 × 74 mm</p>
+            <p><span>3-11/16</span> × <span>4-7/16</span> × <span>2-15/16 in</span></p>
+            <p>22,500 per 20 ft container</p>
+          </li>
+          <li>
+            <img src="img/products/b0w000837.jpg" width="472" height="472" alt="Long, narrow open box with a dark brown lid">
+            <h4>Wrapped box, Beautex</h4>
+            <p class="code">B0W-000837</p>
+            <p>245 × 59 × 31 mm</p>
+            <p><span>9-5/8</span> × <span>2-5/16</span> × <span>1-1/4 in</span></p>
+            <p>52,800 per 20 ft container</p>
+          </li>
+          <li>
+            <img src="img/products/b0w000862.jpg" width="472" height="472" alt="Closed black box held shut with an elastic band and metal plate">
+            <h4>Wrapped box, Beautex</h4>
+            <p class="code">B0W-000862</p>
+            <p>106 × 120 × 48 mm</p>
+            <p><span>4-3/16</span> × <span>4-3/4</span> × <span>1-7/8 in</span></p>
+            <p>34,000 per 20 ft container</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <p class="folio"><span>Natpak product catalog 2026</span><b>3</b></p>
+  </section>
+
+  <section class="sheet specs" aria-label="Page 4, specifications and ordering">
+    <p class="running">Watch packaging</p>
+    <div class="body">
+      <h2>Specifications</h2>
+      <table>
+        <colgroup><col style="width:21%"><col style="width:17%"><col style="width:16%"><col style="width:16%"><col style="width:17%"><col></colgroup>
+        <thead><tr><th scope="col">Box type</th><th scope="col">Item code</th><th scope="col">Material</th><th scope="col">Size, mm</th><th scope="col">Size, inches</th><th scope="col">Pieces per 20 ft container</th></tr></thead>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="4">Cardboard &amp; paper box</th><td class="code">C0W00R337</td><td>Polyurethane</td><td class="num">100 × 100 × 50</td><td class="num"><span>3-15/16</span> × <span>3-15/16</span> × <span>1-15/16</span></td><td class="num pcs">Not listed</td></tr>
+          <tr><td class="code">C0W00R397</td><td>Polyurethane</td><td class="num">70 × 80 × 90</td><td class="num"><span>2-3/4</span> × <span>3-1/8</span> × <span>3-9/16</span></td><td class="num pcs">Not listed</td></tr>
+          <tr><td class="code">C0W-00R861</td><td>Fabric cloth</td><td class="num">70 × 90 × 60</td><td class="num"><span>2-3/4</span> × <span>3-9/16</span> × <span>2-3/8</span></td><td class="num pcs">Not listed</td></tr>
+          <tr><td class="code">C0W-00R991</td><td>Fabric cloth</td><td class="num">75 × 75 × 90</td><td class="num"><span>2-15/16</span> × <span>2-15/16</span> × <span>3-9/16</span></td><td class="num pcs">Not listed</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="4">Wooden box</th><td class="code">PUSP0W-000383</td><td>Polyurethane</td><td class="num">80 × 100 × 65</td><td class="num"><span>3-1/8</span> × <span>3-15/16</span> × <span>2-9/16</span></td><td class="num pcs">45,600</td></tr>
+          <tr><td class="code">PUSP0W-000389</td><td>Polyurethane</td><td class="num">89 × 110 × 69</td><td class="num"><span>3-5/8</span> × <span>4-3/8</span> × <span>2-11/16</span></td><td class="num pcs">37,000</td></tr>
+          <tr><td class="code">PUSP0W-000841</td><td>Polyurethane</td><td class="num">92 × 92 × 72</td><td class="num"><span>3-5/8</span> × <span>3-5/8</span> × <span>2-13/16</span></td><td class="num pcs">42,000</td></tr>
+          <tr><td class="code">PUSP0W-001067</td><td>Polyurethane</td><td class="num">90 × 111 × 75</td><td class="num"><span>3-5/8</span> × <span>4-3/8</span> × <span>2-15/16</span></td><td class="num pcs">34,000</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="4">Wrapped box</th><td class="code">B0W-000132</td><td>Beautex</td><td class="num">121 × 106 × 63</td><td class="num"><span>4-3/4</span> × <span>4-3/16</span> × <span>2-1/2</span></td><td class="num pcs">29,500</td></tr>
+          <tr><td class="code">B0W-000392</td><td>Beautex</td><td class="num">94 × 112 × 74</td><td class="num"><span>3-11/16</span> × <span>4-7/16</span> × <span>2-15/16</span></td><td class="num pcs">22,500</td></tr>
+          <tr><td class="code">B0W-000837</td><td>Beautex</td><td class="num">245 × 59 × 31</td><td class="num"><span>9-5/8</span> × <span>2-5/16</span> × <span>1-1/4</span></td><td class="num pcs">52,800</td></tr>
+          <tr><td class="code">B0W-000862</td><td>Beautex</td><td class="num">106 × 120 × 48</td><td class="num"><span>4-3/16</span> × <span>4-3/4</span> × <span>1-7/8</span></td><td class="num pcs">34,000</td></tr>
+        </tbody>
+      </table>
+      <div class="order">
+        <h3>How to order</h3>
+        <p>Send us the item code and the quantity you need. For a size or material not shown here, our designers and engineers develop custom packaging.</p>
+        <address><a href="mailto:enquiry@natpak.com">enquiry@natpak.com</a><br>(852) 2462 4448<br>9/F., Block A, Goodview Ind. Bldg.,<br>11 Kin Fat Street, Tuen Mun, N.T., Hong Kong</address>
+      </div>
+    </div>
+    <div class="closing">
+      <p>Sample of four pages. The full catalog would cover every product family in this layout, generated from the same product data as the website, so one edit updates both.</p>
+      <p>Redesign concept for Nationalpak Ltd. Not the live site. Photos and text © Nationalpak Limited.</p>
+    </div>
+    <p class="folio"><span>Natpak product catalog 2026</span><b>4</b></p>
+  </section>
+
+</main>
+</body>
+</html>

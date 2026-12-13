@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natpak website audit, 13 December 2026</title>
+<meta name="description" content="An audit of natpak.com: what costs enquiries and staff time today, what to keep, and what a redesign changes.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap">
+<style>
+:root{--page:#fff;--soft:#F5F3EE;--ink:#111;--muted:#5E5E58;--line:#E3E0D8;--green:#0B8A43;--green-text:#0A8540;--green-dark:#086B34;
+  --display:"Clash Display",sans-serif;--text:"Switzer",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font:400 17px/1.55 var(--text);font-variant-numeric:tabular-nums}
+::selection{background:var(--green);color:#fff}
+img{display:block;width:100%;height:auto}
+h1,h2,h3{font-family:var(--display);word-spacing:.06em;font-weight:600;text-wrap:balance}
+p{text-wrap:pretty;max-width:66ch}
+a{color:var(--green-text);text-underline-offset:4px}
+a:hover{color:var(--green-dark)}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.wrap{max-width:1328px;margin:0 auto;padding:0 24px}
+
+/* Opening */
+.top{padding-top:32px;padding-bottom:56px}
+.logo{width:128px}
+.open{display:grid;gap:32px;margin-top:48px}
+h1{font-size:clamp(56px,8.4vw,112px);line-height:.94;letter-spacing:-.03em}
+.open p{margin-top:24px;font-size:18px}
+.open .date{margin-top:32px;font-weight:500}
+.open .date + p{margin-top:8px;color:var(--muted)}
+
+.facts{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;margin-top:48px}
+.facts li{border-top:2px solid var(--ink);padding-top:16px}
+.facts b{display:block;font:600 clamp(44px,5.4vw,72px)/1 var(--display);letter-spacing:-.02em}
+.facts span{display:block;margin-top:8px;font-size:16px;line-height:1.4;max-width:26ch}
+
+/* Findings */
+.group{padding-top:24px;padding-bottom:72px}
+.group h2{border-top:2px solid var(--ink);padding-top:24px}
+.nb{white-space:nowrap}
+h2{font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.02em}
+.finding{display:grid;gap:24px;padding-top:56px}
+.finding + .finding{margin-top:56px;border-top:1px solid var(--line)}
+h3{font-size:clamp(24px,2.3vw,30px);line-height:1.14;letter-spacing:-.01em}
+.finding h3 + p{margin-top:16px}
+.do{margin-top:24px}
+.do b{display:block;font-weight:500;color:var(--green-text)}
+
+/* Evidence. Green outlines mark the exact spot on their screenshot. */
+figure{min-width:0}
+.shot{position:relative;border:1px solid var(--line)}
+.shot i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:2px solid var(--green)}
+figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--muted);max-width:66ch;text-wrap:balance}
+.phone{max-width:340px}
+.pair{display:grid;grid-template-columns:minmax(0,2.06fr) minmax(0,1fr);gap:16px;align-items:start}
+.sizes{display:grid;gap:24px}
+.sizes .small{width:min(360px,100%)}
+
+.sheet{background:var(--soft);padding:8px 24px}
+.sheet dl > div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:16px 0}
+.sheet dl > div + div{border-top:1px solid var(--line)}
+.sheet dd{margin:0;font-weight:500;text-align:right}
+.sheet .lead dd{font:600 40px/1 var(--display)}
+.sheet .bar{grid-column:1/-1;height:8px;margin-top:8px;background:var(--ink);width:var(--w)}
+.sheet .lead .bar{background:var(--green)}
+
+.fixes{list-style:none;padding:0;background:var(--soft)}
+.fixes li{padding:24px}
+.fixes li + li{border-top:1px solid var(--line)}
+.fixes b{font-weight:500}
+.fixes p{font-size:16px}
+code{display:block;margin-top:8px;font:400 15px/1.5 var(--text);color:var(--muted);overflow-wrap:anywhere}
+
+/* Keep */
+.keep{background:var(--soft);padding:64px 0}
+.photos{display:grid;gap:8px;margin-top:40px}
+.reasons{display:grid;gap:32px;margin-top:32px}
+.reasons p{margin-top:8px}
+.reasons h3{font-size:24px}
+
+/* Close */
+.close{padding-top:80px;padding-bottom:80px}
+.close h2 + p{margin-top:24px;font-size:18px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:32px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:500}
+.links svg{flex:none}
+.links .main{background:var(--ink);color:#fff;text-decoration:none;padding:0 24px}
+.links .main:hover{background:var(--green)}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;font-size:15px;color:var(--muted)}
+
+@media (max-width:479px){
+  .sheet .long{grid-template-columns:1fr}
+  .sheet .long dd{text-align:left}
+}
+@media (min-width:720px){
+  .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .reasons{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+}
+@media (min-width:1000px){
+  .open{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-top:40px}
+  .finding{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+}
+
+@page{size:A4;margin:14mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10pt;line-height:1.4}
+  .wrap{padding:0;max-width:none}
+  .top{padding:0 0 8mm}
+  .open{grid-template-columns:5fr 7fr;gap:8mm;margin-top:8mm;align-items:end}
+  h1{font-size:38pt}
+  .open p{font-size:10pt;margin-top:4mm}
+  .facts{grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:8mm}
+  .facts b{font-size:26pt}
+  .facts span{font-size:9pt}
+  h2{font-size:24pt;break-after:avoid}
+  h3,.reasons h3{font-size:13pt}
+  .group{padding:2mm 0 6mm}
+  .group h2{padding-top:4mm}
+  .finding{grid-template-columns:5fr 7fr;gap:8mm;padding-top:6mm;break-inside:avoid}
+  .finding + .finding{margin-top:6mm}
+  .finding h3 + p,.do{margin-top:3mm}
+  figcaption,code,.fixes p{font-size:8.5pt}
+  .phone{max-width:52mm}
+  .sizes{gap:4mm}.sizes .small{width:60mm}
+  .sheet{padding:0 4mm}.sheet dl > div{padding:2.5mm 0}.sheet .lead dd{font-size:20pt}
+  .fixes li{padding:3mm 4mm}
+  .keep,.close{padding:8mm 0;break-inside:avoid}
+  .keep{padding-left:6mm;padding-right:6mm}
+  .photos{grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:5mm}
+  .reasons{grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:5mm}
+  .close h2 + p{font-size:10pt;margin-top:3mm}
+  .links{margin-top:4mm}
+  footer{padding:4mm 0 0;font-size:8.5pt}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <img class="logo" src="img/logo.png" alt="Natpak">
+  <div class="open">
+    <div>
+      <h1>Website audit</h1>
+      <p class="date"><time datetime="2026-12-13">13 December 2026</time></p>
+      <p>We reviewed the home page, a product listing and a product page on www.natpak.com, on a desktop and on a phone.</p>
+    </div>
+    <img src="img/audit/photo-1.jpg" width="1000" height="562" alt="Two Natpak boxes with a purple and orange wave print, one open, on a lime green background">
+  </div>
+  <ul class="facts">
+    <li><b>0</b><span>quote or enquiry buttons on a product page</span></li>
+    <li><b>2,054</b><span>products listed by code, none with a name</span></li>
+    <li><b>78</b><span>pages of watch packaging, with no filter for material or size</span></li>
+    <li><b>6.4 s</b><span>until the main picture appears on a phone, in our test</span></li>
+  </ul>
+</header>
+
+<main>
+<section class="wrap group" aria-labelledby="structure">
+  <h2 id="structure">Structure</h2>
+
+  <article class="finding">
+    <div>
+      <h3>Products have codes but no names</h3>
+      <p>The list shows a photo, a category and a code such as ACMDFWD-007101. A buyer has to open each item to learn its material and size. All 2,054 products are titled this way, so the title says nothing useful to buyers or to search engines.</p>
+      <p class="do"><b>What we would do</b> Give every product a plain name, such as “Acrylic countertop watch display”, and keep the code beside it for your sales team.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="img/audit/product-names.jpg" width="1400" height="580" alt="Three acrylic watch displays on the Natpak listing page, titled ACMDFWD-007101, ACMDFWD-007102 and ACMDFWD-007103">
+        <i style="--x:7.5%;--y:89%;--w:18%;--h:9%"></i><i style="--x:41.1%;--y:89%;--w:18%;--h:9%"></i><i style="--x:74.7%;--y:89%;--w:18%;--h:9%"></i></div>
+      <figcaption>Watch packaging, first row. The product count comes from your site’s public product feed.</figcaption>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <div>
+      <h3>78 pages to browse, and no way to narrow them</h3>
+      <p>Watch packaging runs to 78 pages of 12 products. The menu splits it by box type, but a buyer who needs a certain material or size has to page through and open items one by one. On a phone, the search box on this page sits below all 12 products.</p>
+      <p class="do"><b>What we would do</b> Add filters for product type, material and size at the top of the list, on every screen size.</p>
+    </div>
+    <figure>
+      <div class="shot phone"><img src="img/audit/listing-phone.jpg" width="780" height="880" alt="The end of the watch packaging list on a phone: page links from 1 to 78, then a product search box">
+        <i style="--x:9%;--y:43%;--w:80%;--h:23.5%"></i><i style="--x:3%;--y:70.4%;--w:94%;--h:14.8%"></i></div>
+      <figcaption>The watch packaging list on a phone, after scrolling past all 12 products.</figcaption>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <div>
+      <h3>Specifications are typed by hand, so errors repeat</h3>
+      <p>Material, size and shipping details are one block of text on each product. Polyurethane is spelled “Polyuretheyne” on 764 products, and 1,458 show an empty “Patents” line. The menu has “Jewlery” and “Ciger”. Fixing one spelling by hand means opening hundreds of products.</p>
+      <p class="do"><b>What we would do</b> Give staff a simple form for each product, with materials picked from a list. A correction is made once, without a developer.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="img/audit/menu.jpg" width="1200" height="560" alt="Part of the open Product menu on natpak.com, with the headings Jewlery Packaging and Others">
+        <i style="--x:2.5%;--y:29%;--w:29.5%;--h:11%"></i><i style="--x:52%;--y:39.5%;--w:14%;--h:10%"></i></div>
+      <figcaption>Part of the Product menu, seen on every page.</figcaption>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <div>
+      <h3>The Product menu leads to one eyewear display</h3>
+      <p>Clicking “Product” opens the menu. Clicking it again opens a single item, AC-D9053. So does the “Private: Product” link at the top of product pages. A page listing every product does exist, but the menu does not lead to it.</p>
+      <p class="do"><b>What we would do</b> Point the menu to one catalog page that shows the full range, and name every step clearly.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="img/audit/product-link.jpg" width="1010" height="800" alt="Product page for AC-D9053, an eyewear display stand, with the link trail Private: Product above it">
+        <i style="--x:38.2%;--y:15.5%;--w:25.8%;--h:9%"></i></div>
+      <figcaption>Where the “Product” link ends up.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section class="wrap group" aria-labelledby="look">
+  <h2 id="look">Look</h2>
+
+  <article class="finding">
+    <div>
+      <h3>Your main message is part of a picture</h3>
+      <p>The large headlines on the home page are drawn into the photos. Changing one word means editing an image file. On a phone the words shrink with the picture, and search engines cannot read them as text.</p>
+      <p class="do"><b>What we would do</b> Set the headline as real text beside a clean photo. Staff can then change either one in the editor.</p>
+    </div>
+    <figure>
+      <div class="pair">
+        <div class="shot"><img src="img/audit/home-desktop.jpg" width="1400" height="876" alt="Natpak home page on a desktop, with the words Circular Refillable Beauty Solutions inside the picture">
+          <i style="--x:3%;--y:36%;--w:33%;--h:14.5%"></i></div>
+        <div class="shot"><img src="img/audit/home-phone.jpg" width="780" height="1000" alt="The same home page on a phone, where the headline is much smaller">
+          <i style="--x:2.5%;--y:17%;--w:34%;--h:8%"></i></div>
+      </div>
+      <figcaption>The same headline on a desktop and on a phone.</figcaption>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <div>
+      <h3>The best photos are shown small</h3>
+      <p>Your studio photos are saved at 1920 pixels wide and shown at 287 on a desktop. Catalog photos are the opposite: the files are only 472 pixels wide, with a web address printed across the product. A brand buyer judges finish and detail from these pictures.</p>
+      <p class="do"><b>What we would do</b> Lead with the studio photos at full width, and give the catalog one photo template that staff can follow for new products.</p>
+    </div>
+    <figure class="sizes">
+      <div>
+        <div class="shot"><img src="img/audit/our-work.jpg" width="1400" height="478" alt="The Our work section on the Natpak home page, with six small studio photos">
+          <i style="--x:19.1%;--y:3.5%;--w:26%;--h:43.5%"></i></div>
+        <figcaption>“Our work” on the home page at desktop size.</figcaption>
+      </div>
+      <div>
+        <div class="shot small"><img src="img/products/c0w00r337.jpg" width="472" height="472" alt="A Natpak catalog photo of a watch box with www.natpak.com printed across it"></div>
+        <figcaption>A catalog photo. The whole file is 472 pixels wide.</figcaption>
+      </div>
+    </figure>
+  </article>
+</section>
+
+<section class="wrap group" aria-labelledby="function">
+  <h2 id="function">Function</h2>
+
+  <article class="finding">
+    <div>
+      <h3>A product page gives buyers no way to ask about the product</h3>
+      <p>There is no quote button, enquiry form or email address on the product page. An interested buyer has to find “Contact Us” in the menu and write out the product code by hand. This is the moment when enquiries are lost.</p>
+      <p class="do"><b>What we would do</b> Put a “Request a quote” button on every product, with the code already filled in.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="img/audit/product-page.jpg" width="1400" height="928" alt="Natpak product page for ACMDFWD-007101, with a photo, the code and the category, then empty space">
+        <i style="--x:56%;--y:30%;--w:43%;--h:66%"></i></div>
+      <figcaption>The outlined space beside the photo is empty.</figcaption>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <div>
+      <h3>The main picture takes 6.4 seconds on a phone</h3>
+      <p>The first text and shapes appear after 1.5 seconds, which is quick. The main picture takes far longer. The five banner photos make up about half of everything the phone has to download.</p>
+      <p class="do"><b>What we would do</b> Load one right-sized photo first and the rest when needed. New uploads are resized automatically, so the site stays fast as staff add to it.</p>
+    </div>
+    <figure>
+      <div class="sheet"><dl>
+        <div class="lead"><dt>Main picture appears</dt><dd>6.4 s</dd><dd class="bar" style="--w:100%" aria-hidden="true"></dd></div>
+        <div><dt>First content appears</dt><dd>1.5 s</dd><dd class="bar" style="--w:23.4%" aria-hidden="true"></dd></div>
+        <div><dt>Total download</dt><dd>3,219 KB</dd></div>
+        <div><dt>The five banner photos</dt><dd>1,595 KB</dd></div>
+        <div><dt>Files requested</dt><dd>80</dd></div>
+        <div><dt>Performance score</dt><dd>77 of 100</dd></div>
+      </dl></div>
+      <figcaption>Home page, measured with Lighthouse, Google’s page testing tool, on 13 December 2026. One run, mobile emulation. Google’s guideline for the main picture is <a href="https://web.dev/articles/lcp">2.5 seconds or less</a>.</figcaption>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <div>
+      <h3>Search engines have little to read</h3>
+      <p>The home page has no main heading and no summary for search results, so Google has to guess what to show under your name. Product pages offer only a code as their title.</p>
+      <p class="do"><b>What we would do</b> Build the heading, the summary and picture descriptions into the page templates, so each new page is complete when staff publish it.</p>
+    </div>
+    <figure>
+      <div class="sheet"><dl>
+        <div><dt>Main heading on the home page</dt><dd>None</dd></div>
+        <div><dt>Summary for search results</dt><dd>None</dd></div>
+        <div><dt>Home page pictures with no description</dt><dd>15 of 26</dd></div>
+        <div class="long"><dt>Title of a product page</dt><dd>ACMDFWD-007101 – NATPAK</dd></div>
+      </dl></div>
+      <figcaption>Read from the page code on 13 December 2026.</figcaption>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <div>
+      <h3>Two links and one figure to correct now</h3>
+      <p>These are small, and they affect trust. They should not wait for a redesign.</p>
+      <p class="do"><b>What we would do</b> Correct all three first, check who has editing access, and keep the impact figures in one place that staff can update.</p>
+    </div>
+    <figure>
+      <ul class="fixes">
+        <li><p><b>A hidden link to an unrelated page.</b> The home and Green Impact pages contain an invisible link to an address about festivals in Ukraine. The address returns “page not found”. Visitors cannot see it, but search engines can. We cannot tell from outside how it got there.</p>
+          <code>www.natpak.com/eksklyuzyvnyy-ohlyad-festyvaliv-i-vystupiv-v-ukrayini-zahlyad-u-svit-kultury-ta-rozvah/</code></li>
+        <li><p><b>“Read More” in the cookie notice.</b> It points to a bare number address that did not respond when we tried it.</p>
+          <code>http://203.184.207.242/wordpress</code></li>
+        <li><p><b>Plastic saved counts down.</b> The animated figure starts at 2,050 tons and stops at 1,491, so the saving appears to shrink.</p>
+          <code>data-from-value="2050" data-to-value="1491"</code></li>
+      </ul>
+    </figure>
+  </article>
+</section>
+
+<section class="keep" aria-labelledby="keep">
+  <div class="wrap">
+    <h2 id="keep">What is already good</h2>
+    <div class="photos">
+      <img src="img/audit/photo-2.jpg" width="1000" height="562" alt="A marbled Natpak watch box, closed and open, on light grey">
+      <img src="img/audit/photo-3.jpg" width="1000" height="562" alt="A red Natpak watch box, closed and open, on pink">
+      <img src="img/audit/photo-4.jpg" width="1000" height="562" alt="A cardboard Natpak mailer box, open and closed, on yellow">
+    </div>
+    <div class="reasons">
+      <div><h3>The studio photography</h3><p>Clear products on flat colour. It is distinctive, and it is yours. The new design is built around it.</p></div>
+      <div><h3>The certifications</h3><p>FSC, GRS, SA 8000, SEDEX, <span class="nb">C-TPAT</span> and the Disney Factory Audit. Brand buyers check for these, so they belong near the top.</p></div>
+      <div><h3>The history</h3><p>Making packaging since 1978, with plants in Dongguan and Sihanoukville. That is worth saying on the first screen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap close" aria-labelledby="next">
+  <h2 id="next">What the redesign changes</h2>
+  <p>We have drawn a new home page, catalog and print catalog sample, using your own products and photos.</p>
+  <div class="links">
+    <a class="main" href="index.html">See the new home page</a>
+    <a href="catalog.html">See the new catalog <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+    <a href="catalog-print.html">See the print catalog sample <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Redesign concept for Nationalpak Ltd. Not the live site. Photos and text © Nationalpak Limited.</div></footer>
+</body>
+</html>
